@@ -1,0 +1,37 @@
+Solar Explorer — Créditos das texturas
+
+Solar System Scope / INOVE — Solar Textures
+Catálogo original: https://www.solarsystemscope.com/textures/
+Licença: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+O perfil Alto usa os originais 2K. Nos demais perfis cada arquivo foi redimensionado para 512 ou 1.024 px de largura e
+regravado em JPEG ou PNG. O PNG preserva a transparência dos anéis.
+Na cena, o mapa atmosférico de Vênus representa a camada visível de nuvens.
+O catálogo descreve as cores ajustadas e o preenchimento de algumas lacunas.
+
+Sol — sun.jpg
+https://www.solarsystemscope.com/textures/download/2k_sun.jpg
+Mercúrio — mercury.jpg
+https://www.solarsystemscope.com/textures/download/2k_mercury.jpg
+Vênus — venus_atmosphere.jpg
+https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg
+Terra — earth_daymap.jpg
+https://www.solarsystemscope.com/textures/download/2k_earth_daymap.jpg
+Marte — mars.jpg
+https://www.solarsystemscope.com/textures/download/2k_mars.jpg
+Júpiter — jupiter.jpg
+https://www.solarsystemscope.com/textures/download/2k_jupiter.jpg
+Saturno — saturn.jpg
+https://www.solarsystemscope.com/textures/download/2k_saturn.jpg
+Anéis de Saturno — saturn_ring_alpha.png
+https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png
+Urano — uranus.jpg
+https://www.solarsystemscope.com/textures/download/2k_uranus.jpg
+Netuno — neptune.jpg
+https://www.solarsystemscope.com/textures/download/2k_neptune.jpg
+
+Parâmetros de órbita e inclinações
+NASA — https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html
+NASA JPL — https://ssd.jpl.nasa.gov/planets/approx_pos.html
+A simulação usa fases, distâncias, tamanhos e períodos visuais, sem efemérides.

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --color-space: #070a12;
+  --color-panel: #131b2a;
+  --color-foreground: #f1f4fa;
+  --color-muted: #aab6c8;
+  --color-amber: #ffcb78;
+}
+
+body { @apply bg-space text-foreground font-sans; }
+.observatory { @apply relative isolate min-h-svh; }
+.scene { @apply fixed inset-0; }
+.scene canvas { touch-action: none; }
+.masthead { @apply pointer-events-none absolute inset-x-0 top-0 flex justify-between items-center gap-3 px-5 py-5 md:px-10 md:py-7; }
+.masthead button { @apply pointer-events-auto; }
+.brand { @apply flex items-center gap-3 font-display text-lg md:text-xl; }
+.brand-orbit { @apply relative size-5 rounded-full border border-amber; }
+.brand-orbit::after { @apply absolute -right-0.5 top-0 size-1.5 rounded-full bg-amber content-['']; }
+button { @apply cursor-pointer rounded-full border border-white/20 bg-panel/90 px-4 py-2 text-sm hover:border-amber focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber; }
+
+.intro { @apply pointer-events-none absolute left-5 top-[17svh] md:left-10 md:top-[10.5svh]; }
+.intro h1 { @apply font-display text-[clamp(3rem,8vw,8rem)] leading-[.87] tracking-[-.075em]; text-shadow: 0 2px 32px #070a12; }
+.intro p { @apply mt-5 text-sm text-muted; text-shadow: 0 2px 12px #070a12, 0 0 7px #070a12; }
+.touch-help { @apply hidden; }
+@media (pointer: coarse) {
+  .touch-help { display: inline; }
+  .desktop-help { display: none; }
+}
+.glass { @apply rounded-2xl border border-white/10 bg-panel/85; }
+.instrument { @apply pointer-events-none absolute inset-x-5 bottom-5 mx-auto max-w-4xl overflow-hidden md:bottom-8; bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+.planet-strip { @apply flex flex-wrap justify-center gap-x-5 gap-y-2 px-3 py-4 text-sm md:gap-x-7; }
+.planet-strip li { @apply flex items-center gap-2 whitespace-nowrap; }
+.planet-strip span { @apply size-2 rounded-full; }
+.instrument p { @apply border-t border-white/10 px-4 py-3 text-center text-xs text-muted; }
+.scene-status { @apply pointer-events-none absolute inset-0 grid place-items-center text-muted; }
+.fallback { @apply absolute inset-x-5 top-1/2 z-10 mx-auto max-w-md -translate-y-1/2 p-5; }
+.fallback h2 { @apply font-display text-xl; }
+.fallback p { @apply my-3 text-muted; }
+
+@media (max-height: 580px) {
+  .intro { top: 19svh; }
+  .intro h1 { font-size: 2.5rem; }
+  .intro p { margin-top: .5rem; }
+}
+
+.intro-focused h1 { @apply text-[clamp(2rem,5vw,4.5rem)] tracking-[-.045em]; }
+.time-controls { @apply flex items-center justify-center gap-2 border-b border-white/10 px-3 py-2; }
+.time-controls button, .time-controls select {
+  @apply pointer-events-auto grid min-h-9 min-w-9 place-items-center rounded-full border border-white/20 bg-panel px-3 py-1 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber;
+}
+.time-controls select { @apply cursor-pointer pr-2; color-scheme: dark; }
+.pause-icon { @apply block h-3 w-2 border-x-2 border-amber; }
+.play-icon { @apply block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-amber; }
+.planet-strip { @apply gap-x-1 gap-y-1 py-2 md:gap-x-2; }
+.planet-strip button {
+  @apply pointer-events-auto flex min-h-9 items-center gap-2 rounded-full border-transparent bg-transparent px-2 py-1 text-sm hover:border-amber;
+}
+.planet-strip button[aria-pressed="true"] { @apply border-amber/50 bg-amber/10 text-amber; }
+@media (pointer: coarse) {
+  .planet-strip button, .time-controls button, .time-controls select { min-height: 42px; }
+}
+@media (max-width: 420px) {
+  .planet-strip button { padding-inline: .375rem; gap: .35rem; }
+}
+
+.view-settings { @apply flex flex-wrap items-center justify-end gap-2; }
+.view-settings select, .comparison-selects select {
+  @apply pointer-events-auto cursor-pointer rounded-full border border-white/20 bg-panel/95 px-3 py-2 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber;
+  color-scheme: dark;
+}
+.intro-covered { visibility: hidden; }
+.science-panel {
+  @apply absolute z-10 overflow-y-auto overscroll-contain bg-panel/95 px-5 py-4 text-foreground;
+  top: max(5.4rem, 13svh);
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  width: min(25.5rem, 41vw);
+  max-height: min(69svh, calc(100svh - max(5.4rem, 13svh) - 11rem));
+  scrollbar-color: #68758a transparent;
+  box-shadow: 0 18px 55px #0008;
+  animation: panel-in .18s ease-out both;
+}
+@keyframes panel-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.science-heading { @apply flex items-center justify-between gap-3; }
+.science-heading h2 { @apply font-display text-3xl leading-tight; }
+.science-heading button { @apply grid size-10 shrink-0 place-items-center px-0 py-0 text-xl; }
+.science-panel h3 { @apply mt-4 font-display text-lg text-amber; }
+.science-description { @apply my-2 text-base leading-relaxed text-muted; }
+.science-measures { @apply mt-4 grid grid-cols-2 gap-x-4 border-t border-white/15; }
+.science-measures > div { @apply border-b border-white/15 py-2; }
+.science-measures dt, .comparison-selects label { @apply text-sm text-muted; }
+.science-measures dd { @apply mt-1 text-base font-medium tabular-nums; }
+.science-panel small { @apply mt-1 block text-xs leading-snug text-muted; }
+.science-sources { @apply mt-4 flex flex-wrap gap-x-3 gap-y-2 border-t border-white/15 pt-3 text-sm; }
+.science-sources a { @apply rounded-sm text-amber underline decoration-amber/50 underline-offset-2 focus-visible:outline-2 focus-visible:outline-amber; }
+.comparison-selects { @apply mt-3 grid grid-cols-2 gap-3; }
+.comparison-selects select { @apply mt-1 block w-full; }
+.comparison-figure { @apply mt-3; }
+.comparison-discs { @apply grid grid-cols-2 place-items-center gap-3; }
+.comparison-discs > div { @apply flex aspect-square w-full max-w-20 items-end justify-center; }
+.comparison-discs span { @apply block aspect-square rounded-full border border-white/30; }
+.disc-first span, .bar-first { @apply bg-amber/80; }
+.disc-second span, .bar-second { background: #8fb5ee; }
+.comparison-figure figcaption, .scale-caption { @apply my-2 text-xs leading-relaxed text-muted; }
+.comparison-table { @apply w-full table-fixed text-left text-sm tabular-nums; }
+.comparison-table th, .comparison-table td { @apply border-t border-white/15 px-1 py-2 align-top; }
+.comparison-table th:first-child { width: 37%; }
+.comparison-table th[scope="row"] { @apply font-normal text-muted; }
+.comparison-bar { @apply mt-1 h-0.5 w-full rounded-full bg-white/10; }
+.comparison-bar span { @apply block h-full rounded-full; }
+.texture-status { @apply absolute right-5 top-20 z-20 flex items-center gap-2 px-3 py-1 text-sm; }
+.texture-status button { @apply px-2 py-1; }
+.scene canvas:focus-visible { outline: 2px solid var(--color-amber); outline-offset: -3px; }
+.texture-status, .science-panel { backdrop-filter: blur(8px); }
+@media (max-width: 950px) {
+  .science-panel {
+    top: auto;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    width: min(32rem, calc(100% - 2.5rem));
+    max-height: 54svh;
+  }
+  .dock-covered { display: none; }
+}
+@media (max-width: 480px) {
+  .masthead { @apply items-start gap-2; }
+  .brand { @apply shrink-0 text-base; }
+  .view-settings { @apply gap-1; }
+  .view-settings button, .view-settings select { @apply px-2 py-1.5 text-xs; }
+  .intro { top: max(6.25rem, 16svh); }
+  .science-panel { @apply px-3; }
+  .science-heading h2 { @apply text-2xl; }
+  .comparison-table { @apply text-xs; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button, select, .science-sources a { transition: background-color .16s, border-color .16s, color .16s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .science-panel { animation: none; }
+}
