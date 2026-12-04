@@ -78,11 +78,3 @@ Inter e Space Grotesk são distribuídas sob SIL Open Font License 1.1. Consulte
 ## Limitações e roadmap
 
 A cena comprime tamanhos, distâncias e períodos para facilitar a exploração. As órbitas são simplificadas, com fases iniciais ilustrativas, e não representam efemérides em tempo real. O catálogo e a comparação continuam disponíveis sem WebGL. Em versões futuras, os candidatos são validação em celulares físicos, luas e efemérides com um modo de escala real.
-
-## Publicação
-
-Após autorização, crie o repositório vazio **ricardopjunkes/solar-explorer** no GitHub e envie a branch **main**. Importe o repositório na Vercel pelo plano Hobby, para uso pessoal e não comercial. O arquivo [vercel.json](vercel.json) fixa o preset Vite, a instalação com **npm ci**, o build com **npm run build** e a saída **dist**. O projeto dispensa variáveis de ambiente.
-
-Depois do deploy, abra a URL de produção e confira a cena, a comparação, o carregamento das texturas e os créditos. [Vite na Vercel](https://vercel.com/docs/frameworks/frontend/vite) · [Plano Hobby](https://vercel.com/docs/plans/hobby)
-
-Planejamento do projeto em [PRD.md](PRD.md) e [PLANEJAMENTO-TECNICO.md](PLANEJAMENTO-TECNICO.md).
